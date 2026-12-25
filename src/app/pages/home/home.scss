@@ -1,0 +1,1351 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// ============================================================================
+// SHARED SECTION HEAD
+// ============================================================================
+.av-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin-bottom: $space-xl;
+  max-width: 780px;
+}
+
+// ============================================================================
+// SECTION 1 — HERO
+// ============================================================================
+.av-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: $nav-height;
+  overflow: hidden;
+  background: radial-gradient(circle at 68% 45%, rgba(181, 18, 42, 0.22), transparent 48%),
+    $av-black;
+}
+
+.av-hero__ambient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 9, 0.25) 0%,
+    rgba(9, 9, 9, 0.7) 75%,
+    $av-black 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.av-hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.av-hero__content {
+  position: relative;
+  z-index: 5;
+  padding-bottom: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+}
+
+.av-hero__title {
+  margin-top: $space-sm;
+  font-size: $fs-hero;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.av-hero__line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+}
+
+.av-hero__line-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.av-hero__bottom {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $space-lg;
+  align-items: flex-end;
+}
+
+.av-hero__copy {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.av-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.av-hero__hud {
+  display: flex;
+  gap: $space-lg;
+  padding: $space-sm $space-md;
+  @include glass-panel(14px);
+  border-radius: $radius-md;
+  margin-right: 64px;
+
+  @include media-down($bp-md) {
+    margin-right: 0;
+    flex-wrap: wrap;
+    gap: $space-md;
+  }
+}
+
+.av-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  span {
+    color: $av-grey;
+    font-size: 0.65rem;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 1.45rem;
+    color: $av-white;
+
+    small {
+      font-family: $font-mono;
+      font-size: 0.7rem;
+      color: $av-crimson-bright;
+      margin-left: 2px;
+    }
+  }
+}
+
+.av-hero__scroll {
+  position: absolute;
+  right: $container-pad;
+  bottom: 1.5rem;
+  z-index: 6;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xs;
+  color: $av-grey;
+
+  @include media-up($bp-lg) {
+    display: flex;
+  }
+}
+
+.av-hero__scroll-line {
+  width: 1px;
+  height: 44px;
+  background: rgba(213, 208, 202, 0.25);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: $av-crimson-bright;
+    animation: av-scroll-line 1.9s ease-in-out infinite;
+  }
+}
+
+// ============================================================================
+// SECTION 2 — DISCOVER
+// ============================================================================
+.av-discover {
+  position: relative;
+  background: $av-black-deep;
+  border-top: 1px solid $av-border;
+}
+
+.av-discover__glow {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, rgba(181, 18, 42, 0.18), transparent 70%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+.av-discover__lead {
+  margin-top: $space-sm;
+  max-width: 560px;
+}
+
+.av-story-grid {
+  display: grid;
+  gap: $space-md;
+  position: relative;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.av-story-card {
+  position: relative;
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: linear-gradient(160deg, rgba(36, 36, 36, 0.55), rgba(9, 9, 9, 0.92));
+  border: 1px solid $av-border;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  overflow: hidden;
+  transition: border-color 0.35s ease, transform 0.35s ease;
+
+  &:hover {
+    border-color: rgba(181, 18, 42, 0.55);
+    transform: translateY(-4px);
+  }
+}
+
+.av-story-card--wide {
+  @include media-up($bp-lg) {
+    grid-column: span 2;
+  }
+}
+
+.av-story-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.av-story-card__num {
+  color: $av-crimson-bright;
+}
+
+.av-story-card__stat {
+  margin-top: auto;
+  padding-top: $space-sm;
+  color: $av-grey;
+  font-size: 0.7rem;
+  border-top: 1px solid $av-border;
+}
+
+.av-story-card__visual {
+  position: relative;
+  margin-top: $space-sm;
+  height: 190px;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, #101012 0%, #090909 70%);
+  border: 1px solid $av-border;
+  overflow: hidden;
+  @include flex-center;
+}
+
+.av-story-card__visual--aero {
+  .av-story-card__stat {
+    position: absolute;
+    left: $space-md;
+    bottom: $space-md;
+    border: 0;
+    padding: 0;
+    color: $av-crimson-bright;
+    z-index: 2;
+  }
+}
+
+.av-aero-lines {
+  position: absolute;
+  inset: -40%;
+  background: repeating-linear-gradient(
+    -18deg,
+    transparent 0 24px,
+    rgba(181, 18, 42, 0.22) 24px 26px
+  );
+  mask-image: linear-gradient(90deg, transparent, black 30%, black 70%, transparent);
+  animation: av-float 6s ease-in-out infinite;
+}
+
+// ============================================================================
+// SECTION 3 — MODELS
+// ============================================================================
+.av-models {
+  background: $av-black;
+  border-top: 1px solid $av-border;
+}
+
+.av-models-grid {
+  display: grid;
+  gap: $space-lg;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.av-model-card {
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: linear-gradient(180deg, rgba(36, 36, 36, 0.55), rgba(9, 9, 9, 0.92));
+  border: 1px solid $av-border;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  transition: transform 0.35s $ease-out-expo, border-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba(181, 18, 42, 0.65);
+
+    .av-model-card__glow {
+      opacity: 1;
+    }
+  }
+}
+
+.av-model-card__top {
+  @include flex-between;
+}
+
+.av-model-card__code {
+  color: $av-crimson-bright;
+}
+
+.av-model-card__badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: $radius-pill;
+  border: 1px solid $av-border-strong;
+  font-size: 0.6rem;
+  color: $av-silver;
+}
+
+.av-model-card__visual {
+  position: relative;
+  height: 230px;
+  border-radius: $radius-md;
+  background: radial-gradient(ellipse at 50% 70%, rgba(181, 18, 42, 0.32), #0d0d0f 72%);
+  border: 1px solid $av-border;
+  @include flex-center;
+  overflow: hidden;
+}
+
+.av-model-card__car-silhouette {
+  width: 74%;
+  height: 36%;
+  border-radius: 90px 90px 18px 18px;
+  background: linear-gradient(180deg, #2a2a30, #0b0b0d);
+  border: 1px solid rgba(213, 208, 202, 0.22);
+  box-shadow: inset 0 -8px 20px rgba(181, 18, 42, 0.35);
+}
+
+.av-model-card__glow {
+  position: absolute;
+  inset: auto 20% 8% 20%;
+  height: 22px;
+  background: radial-gradient(ellipse at center, rgba(181, 18, 42, 0.9), transparent 70%);
+  filter: blur(14px);
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+}
+
+.av-model-card__num {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.35rem;
+  font-family: $font-display;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: rgba(213, 208, 202, 0.08);
+}
+
+.av-model-card__name {
+  margin-top: $space-xs;
+}
+
+.av-model-card__specs {
+  margin-top: $space-xs;
+  padding-top: $space-sm;
+  border-top: 1px solid $av-border;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-xs;
+
+  span {
+    display: block;
+    color: $av-grey;
+    font-size: 0.62rem;
+  }
+
+  strong {
+    font-family: $font-display;
+    color: $av-white;
+    font-size: 0.95rem;
+  }
+}
+
+.av-model-card__drivetrain {
+  color: $av-grey;
+  font-size: 0.66rem;
+}
+
+.av-model-card__btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+// ============================================================================
+// SECTION 4 — TECHNOLOGY
+// ============================================================================
+.av-technology {
+  background: $av-black-deep;
+  border-top: 1px solid $av-border;
+}
+
+.av-tech-block {
+  margin-top: $space-2xl;
+  padding-top: $space-xl;
+  border-top: 1px solid $av-border;
+
+  &:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.av-tech-block__head {
+  margin-bottom: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  max-width: 680px;
+}
+
+// ---- 4.1 Performance ----
+.av-perf-grid {
+  display: grid;
+  gap: $space-md;
+
+  @include media-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include media-up($bp-xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.av-perf-card {
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: linear-gradient(180deg, rgba(36, 36, 36, 0.6), rgba(9, 9, 9, 0.85));
+  border: 1px solid $av-border;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.av-perf-card__label {
+  color: $av-grey;
+}
+
+.av-perf-card__value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.av-perf-card__value {
+  font-family: $font-display;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1;
+  color: $av-white;
+}
+
+.av-perf-card__suffix {
+  color: $av-crimson-bright;
+  font-size: 0.85rem;
+}
+
+.av-perf-card__unit {
+  color: $av-grey;
+  font-size: 0.68rem;
+}
+
+.av-perf-card__bar-track {
+  margin-top: $space-sm;
+  height: 4px;
+  border-radius: $radius-pill;
+  background: rgba(213, 208, 202, 0.12);
+  overflow: hidden;
+}
+
+.av-perf-card__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, $av-crimson, $av-crimson-bright);
+  border-radius: $radius-pill;
+}
+
+.av-engine-strip {
+  margin-top: $space-lg;
+  padding: $space-md $space-lg;
+  border-radius: $radius-md;
+  @include glass-panel(12px);
+  display: grid;
+  gap: $space-md;
+
+  @include media-up($bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  span {
+    color: $av-grey;
+    font-size: 0.65rem;
+  }
+
+  strong {
+    font-family: $font-display;
+    color: $av-white;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+// ---- 4.2 Engineering ----
+.av-eng-layout {
+  display: grid;
+  gap: $space-lg;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.av-eng-stage {
+  position: relative;
+  min-height: 420px;
+  border-radius: $radius-lg;
+  background: radial-gradient(circle at 50% 50%, rgba(181, 18, 42, 0.16), #0b0b0d 70%);
+  border: 1px solid $av-border;
+  overflow: hidden;
+  @include flex-center;
+}
+
+.av-eng-stage__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(213, 208, 202, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(213, 208, 202, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.av-eng-stage__car {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 42%;
+  border-radius: 120px 120px 28px 28px;
+  border: 1px solid rgba(213, 208, 202, 0.25);
+  background: linear-gradient(180deg, rgba(36, 36, 36, 0.85), rgba(9, 9, 9, 0.95));
+  box-shadow: 0 0 60px rgba(181, 18, 42, 0.25);
+  @include flex-center;
+}
+
+.av-eng-stage__silhouette {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: $av-silver;
+}
+
+.av-hotspot {
+  position: absolute;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  @include flex-center;
+}
+
+.av-hotspot__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $av-silver;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.av-hotspot__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid $av-crimson-bright;
+  animation: av-pulse 2s ease-in-out infinite;
+}
+
+.av-hotspot--active .av-hotspot__dot {
+  background: $av-crimson-bright;
+  transform: scale(1.3);
+  box-shadow: 0 0 16px rgba(181, 18, 42, 0.9);
+}
+
+.av-eng-panel {
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  @include glass-panel(14px);
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.av-eng-panel__sub {
+  color: $av-crimson-bright;
+}
+
+.av-eng-panel__stat {
+  margin-top: auto;
+  padding-top: $space-md;
+  border-top: 1px solid $av-border;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  span {
+    color: $av-grey;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 1.6rem;
+    color: $av-white;
+  }
+}
+
+.av-eng-panel__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: $space-sm;
+}
+
+.av-eng-tab {
+  padding: 0.45rem 0.85rem;
+  border-radius: $radius-pill;
+  border: 1px solid $av-border;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: $av-silver;
+
+  &:hover,
+  &.av-eng-tab--active {
+    border-color: $av-crimson-bright;
+    color: $av-white;
+    background: rgba(181, 18, 42, 0.18);
+  }
+}
+
+// ---- 4.3 Interior ----
+.av-interior-layout {
+  display: grid;
+  gap: $space-lg;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+
+.av-interior-showcase {
+  min-height: 360px;
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  display: flex;
+  align-items: flex-end;
+  background: radial-gradient(circle at 30% 25%, rgba(181, 18, 42, 0.28), transparent 55%),
+    linear-gradient(160deg, #141416, #090909);
+  border: 1px solid $av-border-strong;
+}
+
+.av-interior-showcase__glass {
+  width: 100%;
+  padding: $space-md;
+  border-radius: $radius-md;
+  @include glass-panel(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.av-interior-showcase__material {
+  color: $av-crimson-bright;
+  margin-top: $space-xs;
+}
+
+.av-interior-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.av-interior-item {
+  text-align: left;
+  padding: $space-md;
+  border-radius: $radius-md;
+  border: 1px solid $av-border;
+  background: rgba(36, 36, 36, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+
+  span {
+    color: $av-crimson-bright;
+    font-size: 0.68rem;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 1.1rem;
+    color: $av-white;
+  }
+
+  &:hover,
+  &.av-interior-item--active {
+    border-color: $av-crimson-bright;
+    background: rgba(181, 18, 42, 0.14);
+  }
+}
+
+// ---- 4.4 Customizer ----
+.av-customizer-layout {
+  display: grid;
+  gap: $space-lg;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+.av-customizer-preview {
+  border-radius: $radius-lg;
+  border: 1px solid $av-border;
+  background: radial-gradient(circle at 50% 42%, rgba(181, 18, 42, 0.22), #090909 72%);
+  overflow: hidden;
+}
+
+.av-customizer-preview__car {
+  height: 360px;
+  width: 100%;
+}
+
+.av-customizer-preview__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-sm;
+  padding: $space-md;
+  border-top: 1px solid $av-border;
+  background: rgba(9, 9, 9, 0.72);
+
+  span {
+    color: $av-grey;
+    font-size: 0.65rem;
+  }
+
+  strong {
+    display: block;
+    font-family: $font-display;
+    color: $av-white;
+    font-size: 0.95rem;
+    margin-top: 2px;
+  }
+}
+
+.av-customizer-controls {
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  @include glass-panel(14px);
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.av-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.av-control-group__label {
+  color: $av-grey;
+}
+
+.av-control-group__value {
+  color: $av-white;
+}
+
+.av-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.av-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(213, 208, 202, 0.28);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  &.av-swatch--active {
+    border-color: $av-crimson-bright;
+    box-shadow: 0 0 0 3px rgba(181, 18, 42, 0.35);
+    transform: scale(1.12);
+  }
+}
+
+.av-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.av-pill {
+  padding: 0.55rem 0.9rem;
+  border-radius: $radius-pill;
+  border: 1px solid $av-border-strong;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: $av-silver;
+  transition: all 0.25s ease;
+
+  &:hover,
+  &.av-pill--active {
+    border-color: $av-crimson-bright;
+    background: rgba(181, 18, 42, 0.2);
+    color: $av-white;
+  }
+}
+
+.av-customizer-save {
+  margin-top: $space-xs;
+  width: 100%;
+}
+
+// ============================================================================
+// SECTION 5 — ABOUT US
+// ============================================================================
+.av-about {
+  position: relative;
+  background: $av-black;
+  border-top: 1px solid $av-border;
+  overflow: hidden;
+}
+
+.av-about__glow {
+  position: absolute;
+  top: 10%;
+  left: -12%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(181, 18, 42, 0.18), transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.av-about-intro {
+  display: grid;
+  gap: $space-lg;
+  margin-bottom: $space-2xl;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+  }
+}
+
+.av-about-quote {
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  @include glass-panel(14px);
+  border-left: 3px solid $av-crimson-bright;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.av-about-quote__text {
+  font-family: $font-display;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: $av-white;
+  margin: 0;
+}
+
+.av-about-quote__author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.av-about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-md;
+
+  @include media-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.av-about-stat {
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: linear-gradient(180deg, rgba(36, 36, 36, 0.55), rgba(9, 9, 9, 0.92));
+  border: 1px solid $av-border;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  strong {
+    font-family: $font-display;
+    font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+    line-height: 1;
+    color: $av-white;
+  }
+
+  span {
+    color: $av-crimson-bright;
+    font-size: 0.7rem;
+  }
+}
+
+.av-timeline {
+  margin-bottom: $space-2xl;
+}
+
+.av-timeline__eyebrow {
+  margin-bottom: $space-md;
+}
+
+.av-timeline-grid {
+  position: relative;
+  display: grid;
+  gap: $space-lg;
+  padding-top: $space-lg;
+
+  @include media-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include media-up($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: $space-lg;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $av-border-strong 10%, $av-border-strong 90%, transparent);
+  }
+}
+
+.av-timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding-top: 0;
+}
+
+.av-timeline-item__marker {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: $space-sm;
+}
+
+.av-timeline-item__year {
+  font-family: $font-display;
+  font-size: 1.4rem;
+  color: $av-white;
+}
+
+.av-timeline-item__dot {
+  flex: 1;
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: $av-crimson-bright;
+  box-shadow: 0 0 16px rgba(181, 18, 42, 0.8);
+  margin-left: -12px;
+  transform: translateY(-1px);
+}
+
+.av-timeline-item__title {
+  font-family: $font-display;
+  font-size: 1rem;
+  color: $av-white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.av-timeline-item__desc {
+  color: $av-grey;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.av-values {
+  position: relative;
+}
+
+.av-values__eyebrow {
+  margin-bottom: $space-md;
+}
+
+.av-values-grid {
+  display: grid;
+  gap: $space-md;
+
+  @include media-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include media-up($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.av-value-card {
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: linear-gradient(180deg, rgba(36, 36, 36, 0.45), rgba(9, 9, 9, 0.92));
+  border: 1px solid $av-border;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    border-color: rgba(181, 18, 42, 0.55);
+    transform: translateY(-4px);
+  }
+}
+
+.av-value-card__index {
+  font-family: $font-display;
+  font-size: 2rem;
+  color: $av-crimson-bright;
+  line-height: 1;
+}
+
+.av-value-card__title {
+  font-family: $font-display;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $av-white;
+  margin: 0;
+}
+
+.av-value-card p {
+  font-size: 0.85rem;
+  color: $av-grey;
+  line-height: 1.6;
+}
+
+// ============================================================================
+// SECTION 6 — CONTACT US
+// ============================================================================
+.av-contact {
+  background: $av-black-deep;
+  border-top: 1px solid $av-border;
+}
+
+.av-contact-layout {
+  display: grid;
+  gap: $space-lg;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
+
+.av-contact-form {
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  @include glass-panel(14px);
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.av-form-row {
+  display: grid;
+  gap: $space-md;
+
+  @include media-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.av-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    color: $av-grey;
+    font-size: 0.68rem;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: $radius-sm;
+    border: 1px solid $av-border-strong;
+    background: rgba(9, 9, 9, 0.65);
+    color: $av-white;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+    @include focus-ring;
+
+    &::placeholder {
+      color: rgba(119, 119, 119, 0.7);
+    }
+
+    &:hover {
+      border-color: rgba(213, 208, 202, 0.45);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $av-crimson-bright;
+      background: rgba(9, 9, 9, 0.9);
+      box-shadow: 0 0 0 3px rgba(181, 18, 42, 0.22);
+    }
+  }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, $av-crimson-bright 50%),
+      linear-gradient(135deg, $av-crimson-bright 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+    cursor: pointer;
+
+    option {
+      background: $av-black;
+      color: $av-white;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: $font-body;
+  }
+}
+
+.av-contact-submit {
+  align-self: flex-start;
+  margin-top: $space-xs;
+  padding: 0.95rem 2rem;
+}
+
+.av-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.av-contact-info__card {
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: linear-gradient(180deg, rgba(36, 36, 36, 0.45), rgba(9, 9, 9, 0.92));
+  border: 1px solid $av-border;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  span {
+    color: $av-grey;
+    font-size: 0.68rem;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 1.15rem;
+    color: $av-white;
+    letter-spacing: 0.02em;
+  }
+
+  p {
+    color: $av-silver;
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.av-contact-info__card--social {
+  background: linear-gradient(
+      135deg,
+      rgba(181, 18, 42, 0.2),
+      rgba(9, 9, 9, 0.92) 60%
+    );
+  border-color: rgba(181, 18, 42, 0.35);
+}
+
+.av-contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin-top: $space-xs;
+
+  a {
+    padding: 0.5rem 0.9rem;
+    border-radius: $radius-pill;
+    border: 1px solid $av-border-strong;
+    font-family: $font-mono;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: $av-silver;
+    transition: all 0.25s ease;
+
+    &:hover {
+      border-color: $av-crimson-bright;
+      color: $av-white;
+      background: rgba(181, 18, 42, 0.2);
+    }
+  }
+}
+
+// ============================================================================
+// UI POLISH (layout/sections unchanged — sirf look & feel)
+// ============================================================================
+.av-model-card__car {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.av-model-card__num {
+  z-index: 0;
+}
+
+.av-model-card {
+  background:
+    linear-gradient(180deg, rgba(36, 36, 36, 0.55), rgba(12, 12, 14, 0.85));
+  border: 1px solid $av-border;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.5s $ease-out-expo, border-color 0.4s ease, box-shadow 0.5s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba(224, 22, 52, 0.55);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(181, 18, 42, 0.25),
+      0 18px 60px rgba(181, 18, 42, 0.18);
+  }
+}
+
+.av-story-card,
+.av-perf-card,
+.av-value-card,
+.av-timeline-item,
+.av-contact-info__card {
+  transition: transform 0.45s $ease-out-expo, border-color 0.35s ease, box-shadow 0.45s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(224, 22, 52, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.av-hero__ambient {
+  background:
+    radial-gradient(ellipse at 70% 55%, rgba(181, 18, 42, 0.22), transparent 55%),
+    radial-gradient(ellipse at 20% 100%, rgba(213, 208, 202, 0.06), transparent 50%);
+}
+
+.av-hero__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 9, 9, 0.55) 0%, transparent 28%, transparent 70%, #090909 100%);
+}
+
+.av-customizer-preview__car {
+  background: radial-gradient(ellipse at 50% 75%, rgba(181, 18, 42, 0.22), transparent 65%);
+}
+
+
+// Cursor spotlight (driven by --mx/--my from scroll-fx.ts)
+.av-model-card,
+.av-story-card,
+.av-perf-card,
+.av-value-card {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(224, 22, 52, 0.16), transparent 60%);
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+.av-hero__scroll-line {
+  background: linear-gradient(180deg, $av-crimson-bright, transparent);
+}

@@ -1,0 +1,44 @@
+<header class="av-nav" [class.av-nav--scrolled]="scrolled()" [class.av-nav--open]="menuOpen()" [class.av-nav--hidden]="hidden()">
+  <div class="av-nav__inner av-container">
+    <button class="av-nav__brand" type="button" (click)="navigate('#hero')">
+      <span class="av-nav__mark" aria-hidden="true"></span>
+      <span class="av-nav__word">AUTO<span>VERSE</span></span>
+    </button>
+
+    <nav class="av-nav__links" aria-label="Primary">
+      @for (link of links; track link.label) {
+        <button type="button" class="av-nav__link" (click)="navigate(link.target)">
+          {{ link.label }}
+        </button>
+      }
+    </nav>
+
+    <div class="av-nav__actions">
+      <button type="button" class="av-btn av-btn--primary av-nav__cta" (click)="navigate('#discover')">
+        Explore
+      </button>
+
+      <button
+        type="button"
+        class="av-nav__burger"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Toggle menu"
+        (click)="toggleMenu()"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="av-nav__mobile" [class.av-nav__mobile--open]="menuOpen()">
+    <div class="av-nav__mobile-inner av-container">
+      @for (link of links; track link.label; let i = $index) {
+        <button type="button" class="av-nav__mobile-link" (click)="navigate(link.target)">
+          <span class="av-mono">0{{ i + 1 }}</span>
+          <span>{{ link.label }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</header>

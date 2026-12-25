@@ -1,0 +1,149 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background-color: $av-black;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: $av-black;
+  color: $av-text-primary;
+  font-family: $font-body;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: $av-crimson;
+  color: $av-white;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $av-black-deep;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $av-graphite-light;
+  border-radius: $radius-pill;
+
+  &:hover {
+    background: $av-crimson;
+  }
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  @include focus-ring;
+}
+
+// Layout containers
+.av-container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $container-pad;
+}
+
+.av-section {
+  position: relative;
+  padding-block: $space-2xl;
+  overflow: clip;
+}
+
+// Buttons
+.av-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  padding: 0.95rem 1.9rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: $fs-mono;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: transform 0.35s $ease-out-expo, background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+  @include focus-ring;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.av-btn--primary {
+  background: $av-crimson;
+  color: $av-white;
+  border: 1px solid $av-crimson;
+
+  &:hover {
+    background: $av-crimson-bright;
+    border-color: $av-crimson-bright;
+    box-shadow: 0 10px 35px rgba(181, 18, 42, 0.42);
+  }
+}
+
+.av-btn--ghost {
+  background: transparent;
+  color: $av-text-primary;
+  border: 1px solid $av-border-strong;
+
+  &:hover {
+    border-color: $av-crimson-bright;
+    color: $av-white;
+    background: rgba(181, 18, 42, 0.12);
+  }
+}
+
+// Global subtle film grain overlay
+.av-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}

@@ -1,0 +1,71 @@
+@use 'variables' as *;
+
+@keyframes av-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes av-scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes av-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes av-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes av-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+// Utility reveal helpers (GSAP will drive real timing)
+.av-reveal-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.av-reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+}
+
+// Reduced motion accessibility
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

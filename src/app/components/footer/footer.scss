@@ -1,0 +1,115 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.av-footer {
+  position: relative;
+  background: $av-black-deep;
+  border-top: 1px solid $av-border;
+  overflow: clip;
+}
+
+.av-footer__cta {
+  padding-block: $space-2xl $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  background: radial-gradient(circle at 80% 20%, rgba(181, 18, 42, 0.22), transparent 55%);
+}
+
+.av-footer__title {
+  font-family: $font-display;
+  font-size: clamp(2.6rem, 7.5vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0;
+
+  span {
+    display: block;
+  }
+}
+
+.av-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin-top: $space-sm;
+}
+
+.av-footer__bar {
+  border-top: 1px solid $av-border;
+  padding-block: $space-lg;
+}
+
+.av-footer__inner {
+  display: grid;
+  gap: $space-lg;
+
+  @include media-up($bp-lg) {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+}
+
+.av-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.av-nav__mark {
+  width: 12px;
+  height: 12px;
+  background: $av-crimson;
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px rgba(181, 18, 42, 0.85);
+}
+
+.av-nav__word {
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  color: $av-white;
+
+  span {
+    color: $av-crimson-bright;
+  }
+}
+
+.av-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-md;
+
+  button {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $av-silver;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: $av-crimson-bright;
+    }
+  }
+}
+
+.av-footer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: $av-grey;
+  font-size: 0.68rem;
+}
+
+.av-footer__top {
+  color: $av-white;
+  text-align: left;
+  padding: 0;
+
+  &:hover {
+    color: $av-crimson-bright;
+  }
+}

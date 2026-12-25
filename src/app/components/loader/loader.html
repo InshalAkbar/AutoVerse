@@ -1,0 +1,21 @@
+<div class="av-loader" #loaderRoot>
+  <div class="av-loader__grid" aria-hidden="true"></div>
+
+  <div class="av-loader__center" #brand>
+    <div class="av-loader__brand">
+      @for (letter of letters; track $index) {
+        <span class="av-loader-letter">{{ letter }}</span>
+      }
+    </div>
+    <p class="av-loader__tag av-mono">CRIMSON VELOCITY // INITIALIZING</p>
+  </div>
+
+  <div class="av-loader__bottom">
+    <span class="av-mono av-loader__meta">AUTOVERSE HYPERCAR DIVISION</span>
+    <span class="av-loader__counter av-mono" #counter>000</span>
+  </div>
+
+  <div class="av-loader__bar-track">
+    <div class="av-loader__bar" #bar></div>
+  </div>
+</div>

@@ -1,0 +1,671 @@
+<div #rootSection>
+  <!-- ======================================================================
+       SECTION 1 — HERO (#home)
+       ====================================================================== -->
+  <section class="av-hero" id="home" #heroSection>
+    <div class="av-hero__ambient" aria-hidden="true"></div>
+
+    <div class="av-hero__stage">
+      <app-car-hero-3d
+        [bodyColor]="selectedPaint().hex"
+        [wheelStyle]="selectedWheel().id"
+      />
+    </div>
+
+    <div class="av-hero__content av-container">
+      <div class="av-hero__top">
+        <p class="av-hero__eyebrow av-eyebrow">CRIMSON VELOCITY // HYPERCAR DIVISION</p>
+
+        <h1 class="av-hero__title">
+          <span class="av-hero__line">
+            <span class="av-hero__line-inner">BEYOND</span>
+          </span>
+          <span class="av-hero__line">
+            <span class="av-hero__line-inner av-text-crimson">THE LIMITS.</span>
+          </span>
+        </h1>
+      </div>
+
+      <div class="av-hero__bottom">
+        <div class="av-hero__copy" data-hero-reveal>
+          <p class="av-body">
+            Engineered for absolute velocity. A new benchmark in luxury,
+            aerodynamics and raw hybrid performance.
+          </p>
+          <div class="av-hero__cta">
+            <button type="button" class="av-btn av-btn--primary" (click)="scrollToDiscover()">
+              Discover
+            </button>
+            <button type="button" class="av-btn av-btn--ghost" (click)="scrollTo('#models')">
+              Explore Models
+            </button>
+          </div>
+        </div>
+
+        <div class="av-hero__hud" data-hero-reveal>
+          <div class="av-hero__stat">
+            <span class="av-mono">POWER</span>
+            <strong>1,020 <small>HP</small></strong>
+          </div>
+          <div class="av-hero__stat">
+            <span class="av-mono">0–100 KM/H</span>
+            <strong>2.1 <small>S</small></strong>
+          </div>
+          <div class="av-hero__stat">
+            <span class="av-mono">TOP SPEED</span>
+            <strong>350 <small>KM/H</small></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="av-hero__scroll"
+      data-hero-reveal
+      aria-label="Scroll to discover"
+      (click)="scrollToDiscover()"
+    >
+      <span class="av-mono">SCROLL</span>
+      <span class="av-hero__scroll-line" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 2 — DISCOVER (#discover)
+       ====================================================================== -->
+  <section class="av-discover av-section" id="discover">
+    <div class="av-discover__glow" aria-hidden="true"></div>
+
+    <div class="av-container">
+      <div class="av-section-head" data-reveal>
+        <p class="av-eyebrow">01 // DISCOVER THE MACHINE</p>
+        <h2 class="av-display">
+          SCULPTED BY AIR.<br />
+          <span class="av-text-crimson">DRIVEN BY FIRE.</span>
+        </h2>
+        <p class="av-body av-discover__lead">
+          Every surface of the AUTOVERSE flagship is shaped for downforce,
+          thermal precision and unmistakable presence on the road.
+        </p>
+      </div>
+
+      <div class="av-story-grid">
+        <article class="av-story-card av-story-card--wide" data-reveal>
+          <div class="av-story-card__head">
+            <span class="av-mono av-story-card__num">01 / AERO SCULPTURE</span>
+            <h3 class="av-h2">ACTIVE VENTURI UNDERBODY</h3>
+          </div>
+          <p class="av-body">
+            Air is channeled beneath a sealed carbon floor, accelerating flow
+            and pinning the hypercar to the asphalt above 250 km/h.
+          </p>
+          <div class="av-story-card__visual av-story-card__visual--aero">
+            <div class="av-aero-lines" aria-hidden="true"></div>
+            <span class="av-mono av-story-card__stat">MAX DOWNFORCE // 1,150 KG</span>
+          </div>
+        </article>
+
+        <article class="av-story-card" data-reveal>
+          <span class="av-mono av-story-card__num">02 / THERMAL SIGNATURE</span>
+          <h3 class="av-h3">CRIMSON HEAT EXTRACTION</h3>
+          <p class="av-body">
+            Hexagonal rear vents extract hot air from twin turbochargers while
+            crimson ceramic accents glow under load.
+          </p>
+          <span class="av-mono av-story-card__stat">PEAK TEMP // 940°C</span>
+        </article>
+
+        <article class="av-story-card" data-reveal>
+          <span class="av-mono av-story-card__num">03 / LIGHTWEIGHT CORE</span>
+          <h3 class="av-h3">T800 CARBON MONOCOQUE</h3>
+          <p class="av-body">
+            A single-piece survival cell weighing under 74 kg forms the rigid
+            spine of the entire vehicle architecture.
+          </p>
+          <span class="av-mono av-story-card__stat">TORSIONAL // 42,000 NM/DEG</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3 — MODELS (#models)
+       ====================================================================== -->
+  <section class="av-models av-section" id="models">
+    <div class="av-container">
+      <div class="av-section-head" data-reveal>
+        <p class="av-eyebrow">02 // THE HYPERCAR FLEET</p>
+        <h2 class="av-display">
+          SELECT YOUR <span class="av-text-crimson">WEAPON.</span>
+        </h2>
+        <p class="av-body av-discover__lead">
+          Three distinct silhouettes. One unified obsession with velocity,
+          precision and bespoke craftsmanship.
+        </p>
+      </div>
+
+      <div class="av-models-grid">
+        @for (model of models; track model.code; let i = $index) {
+          <article class="av-model-card" data-reveal>
+            <div class="av-model-card__top">
+              <span class="av-mono av-model-card__code">{{ model.code }}</span>
+              <span class="av-mono av-model-card__badge">{{ model.badge }}</span>
+            </div>
+
+            <div class="av-model-card__visual" aria-hidden="true">
+              <app-car-hero-3d
+                class="av-model-card__car"
+                [compact]="true"
+                [bodyColor]="model.paint"
+                [wheelStyle]="model.wheel"
+                [startAngle]="model.angle"
+              />
+              <span class="av-model-card__glow"></span>
+              <span class="av-model-card__num">0{{ i + 1 }}</span>
+            </div>
+
+            <h3 class="av-h2 av-model-card__name">{{ model.name }}</h3>
+            <p class="av-body">{{ model.tagline }}</p>
+
+            <div class="av-model-card__specs">
+              <div>
+                <span class="av-mono">POWER</span>
+                <strong>{{ model.hp }}</strong>
+              </div>
+              <div>
+                <span class="av-mono">0–100</span>
+                <strong>{{ model.accel }}</strong>
+              </div>
+              <div>
+                <span class="av-mono">V-MAX</span>
+                <strong>{{ model.topSpeed }}</strong>
+              </div>
+            </div>
+
+            <div class="av-model-card__drivetrain av-mono">{{ model.drivetrain }}</div>
+
+            <button
+              type="button"
+              class="av-btn av-btn--ghost av-model-card__btn"
+              (click)="scrollTo('#customizer')"
+            >
+              Explore & Configure
+            </button>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 4 — TECHNOLOGY (#technology)
+       Contains: Performance, Engineering, Interior, Customizer
+       ====================================================================== -->
+  <section class="av-technology av-section" id="technology">
+    <div class="av-container">
+      <div class="av-section-head" data-reveal>
+        <p class="av-eyebrow">03 // TECHNOLOGY & ENGINEERING</p>
+        <h2 class="av-display">
+          THE SCIENCE OF <span class="av-text-crimson">SPEED.</span>
+        </h2>
+        <p class="av-body av-discover__lead">
+          From hybrid powertrains to carbon monocoques — every system is engineered
+          to deliver absolute performance.
+        </p>
+      </div>
+
+      <!-- 4.1 PERFORMANCE -->
+      <div class="av-tech-block" id="performance">
+        <div class="av-tech-block__head" data-reveal>
+          <p class="av-eyebrow">03.1 // PERFORMANCE</p>
+          <h3 class="av-h2">NUMBERS THAT REDEFINE PHYSICS.</h3>
+        </div>
+
+        <div class="av-perf-grid" data-reveal>
+          @for (metric of perfMetrics; track metric.label; let i = $index) {
+            <article class="av-perf-card">
+              <span class="av-mono av-perf-card__label">{{ metric.label }}</span>
+
+              <div class="av-perf-card__value-row">
+                <strong class="av-perf-card__value">
+                  {{ displayedValues()[i] ?? 0 }}
+                </strong>
+                <span class="av-perf-card__suffix av-mono">{{ metric.suffix }}</span>
+              </div>
+
+              <p class="av-perf-card__unit av-mono">{{ metric.unit }}</p>
+
+              <div class="av-perf-card__bar-track" aria-hidden="true">
+                <div class="av-perf-card__bar-fill" [style.width.%]="metric.bar"></div>
+              </div>
+            </article>
+          }
+        </div>
+
+        <div class="av-engine-strip" data-reveal>
+          <div>
+            <span class="av-mono">ENGINE ARCHITECTURE</span>
+            <strong>4.0L TWIN-TURBO V8 + 3x AXIAL-FLUX E-MOTORS</strong>
+          </div>
+          <div>
+            <span class="av-mono">TRANSMISSION</span>
+            <strong>8-SPEED DUAL-CLUTCH DCT</strong>
+          </div>
+          <div>
+            <span class="av-mono">REDLINE</span>
+            <strong>9,500 RPM</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 ENGINEERING -->
+      <div class="av-tech-block">
+        <div class="av-tech-block__head" data-reveal>
+          <p class="av-eyebrow">03.2 // ENGINEERING ANATOMY</p>
+          <h3 class="av-h2">EXPLORE THE MACHINE.</h3>
+        </div>
+
+        <div class="av-eng-layout">
+          <div class="av-eng-stage" data-reveal>
+            <div class="av-eng-stage__grid" aria-hidden="true"></div>
+            <div class="av-eng-stage__car" aria-hidden="true">
+              <span class="av-eng-stage__silhouette">AUTOVERSE // AV-01</span>
+            </div>
+
+            @for (spot of hotspots; track spot.id) {
+              <button
+                type="button"
+                class="av-hotspot"
+                [class.av-hotspot--active]="activeHotspot().id === spot.id"
+                [style.left.%]="spot.x"
+                [style.top.%]="spot.y"
+                (click)="selectHotspot(spot)"
+                [attr.aria-label]="spot.title"
+              >
+                <span class="av-hotspot__pulse"></span>
+                <span class="av-hotspot__dot"></span>
+              </button>
+            }
+          </div>
+
+          <div class="av-eng-panel" data-reveal>
+            <span class="av-mono av-eng-panel__sub">{{ activeHotspot().subtitle }}</span>
+            <h3 class="av-h2">{{ activeHotspot().title }}</h3>
+            <p class="av-body">{{ activeHotspot().description }}</p>
+
+            <div class="av-eng-panel__stat">
+              <span class="av-mono">{{ activeHotspot().statLabel }}</span>
+              <strong>{{ activeHotspot().statValue }}</strong>
+            </div>
+
+            <div class="av-eng-panel__tabs">
+              @for (spot of hotspots; track spot.id) {
+                <button
+                  type="button"
+                  class="av-eng-tab"
+                  [class.av-eng-tab--active]="activeHotspot().id === spot.id"
+                  (click)="selectHotspot(spot)"
+                >
+                  {{ spot.id | uppercase }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.3 INTERIOR -->
+      <div class="av-tech-block" id="interior">
+        <div class="av-tech-block__head" data-reveal>
+          <p class="av-eyebrow">03.3 // INTERIOR COCKPIT</p>
+          <h3 class="av-h2">A SANCTUARY AT 300 KM/H.</h3>
+        </div>
+
+        <div class="av-interior-layout">
+          <div class="av-interior-showcase" data-reveal>
+            <div class="av-interior-showcase__glass">
+              <span class="av-mono">{{ activeInterior().label }}</span>
+              <h3 class="av-h3">{{ activeInterior().title }}</h3>
+              <p class="av-body">{{ activeInterior().description }}</p>
+              <span class="av-interior-showcase__material av-mono">
+                MATERIAL: {{ activeInterior().material }}
+              </span>
+            </div>
+          </div>
+
+          <div class="av-interior-list" data-reveal>
+            @for (item of interiorItems; track item.id) {
+              <button
+                type="button"
+                class="av-interior-item"
+                [class.av-interior-item--active]="activeInterior().id === item.id"
+                (click)="selectInterior(item)"
+              >
+                <span class="av-mono">{{ item.label }}</span>
+                <strong>{{ item.title }}</strong>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.4 CUSTOMIZER -->
+      <div class="av-tech-block" id="customizer">
+        <div class="av-tech-block__head" data-reveal>
+          <p class="av-eyebrow">03.4 // BESPOKE CONFIGURATOR</p>
+          <h3 class="av-h2">BUILD YOUR CRIMSON VELOCITY.</h3>
+        </div>
+
+        <div class="av-customizer-layout">
+          <div class="av-customizer-preview" data-reveal>
+            <div class="av-customizer-preview__car">
+              <app-car-hero-3d
+                [bodyColor]="selectedPaint().hex"
+                [wheelStyle]="selectedWheel().id"
+                [scrollRotate]="true"
+              />
+            </div>
+            <div class="av-customizer-preview__meta">
+              <div>
+                <span class="av-mono">PAINT</span>
+                <strong>{{ selectedPaint().name }}</strong>
+              </div>
+              <div>
+                <span class="av-mono">WHEELS</span>
+                <strong>{{ selectedWheel().name }}</strong>
+              </div>
+              <div>
+                <span class="av-mono">INTERIOR</span>
+                <strong>{{ selectedInteriorTheme() }}</strong>
+              </div>
+              <div>
+                <span class="av-mono">PACK</span>
+                <strong>{{ selectedExteriorPack() }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="av-customizer-controls" data-reveal>
+            <div class="av-control-group">
+              <span class="av-mono av-control-group__label">01 / EXTERIOR PAINT</span>
+              <div class="av-swatches">
+                @for (paint of paintOptions; track paint.name) {
+                  <button
+                    type="button"
+                    class="av-swatch"
+                    [class.av-swatch--active]="selectedPaint().name === paint.name"
+                    [style.background]="paint.hex"
+                    (click)="selectPaint(paint)"
+                    [attr.aria-label]="paint.name"
+                    [title]="paint.name"
+                  ></button>
+                }
+              </div>
+              <p class="av-control-group__value av-mono">{{ selectedPaint().name }}</p>
+            </div>
+
+            <div class="av-control-group">
+              <span class="av-mono av-control-group__label">02 / FORGED WHEELS</span>
+              <div class="av-pill-row">
+                @for (wheel of wheelOptions; track wheel.id) {
+                  <button
+                    type="button"
+                    class="av-pill"
+                    [class.av-pill--active]="selectedWheel().id === wheel.id"
+                    (click)="selectWheel(wheel)"
+                  >
+                    {{ wheel.name }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="av-control-group">
+              <span class="av-mono av-control-group__label">03 / INTERIOR THEME</span>
+              <div class="av-pill-row">
+                @for (theme of interiorThemes; track theme) {
+                  <button
+                    type="button"
+                    class="av-pill"
+                    [class.av-pill--active]="selectedInteriorTheme() === theme"
+                    (click)="selectInteriorTheme(theme)"
+                  >
+                    {{ theme }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="av-control-group">
+              <span class="av-mono av-control-group__label">04 / EXTERIOR PACK</span>
+              <div class="av-pill-row">
+                @for (pack of exteriorPacks; track pack) {
+                  <button
+                    type="button"
+                    class="av-pill"
+                    [class.av-pill--active]="selectedExteriorPack() === pack"
+                    (click)="selectExteriorPack(pack)"
+                  >
+                    {{ pack }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="av-btn av-btn--primary av-customizer-save"
+              (click)="saveConfiguration()"
+            >
+              {{ configSaved() ? 'CONFIGURATION SAVED ✓' : 'SAVE CONFIGURATION' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 5 — ABOUT US (#about)
+       ====================================================================== -->
+  <section class="av-about av-section" id="about">
+    <div class="av-about__glow" aria-hidden="true"></div>
+
+    <div class="av-container">
+      <div class="av-section-head" data-reveal>
+        <p class="av-eyebrow">04 // ABOUT AUTOVERSE</p>
+        <h2 class="av-display">
+          THE LEGEND BEHIND<br />
+          <span class="av-text-crimson">THE MACHINE.</span>
+        </h2>
+      </div>
+
+      <!-- Vision + Stats -->
+      <div class="av-about-intro">
+        <div class="av-about-quote" data-reveal>
+          <p class="av-about-quote__text">
+            "We didn't set out to build another supercar. We set out to
+            redefine what a hypercar could be — in performance, in emotion,
+            in every millimetre of carbon and every heartbeat of horsepower."
+          </p>
+          <div class="av-about-quote__author">
+            <span class="av-mono">MARCUS VELOCE</span>
+            <span class="av-mono av-text-crimson">FOUNDER & CHIEF ENGINEER</span>
+          </div>
+        </div>
+
+        <div class="av-about-stats" data-reveal>
+          @for (stat of aboutStats; track stat.label) {
+            <div class="av-about-stat">
+              <strong>{{ stat.value }}</strong>
+              <span class="av-mono">{{ stat.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="av-timeline" data-reveal>
+        <p class="av-eyebrow av-timeline__eyebrow">THE JOURNEY</p>
+        <div class="av-timeline-grid">
+          @for (item of timeline; track item.year) {
+            <div class="av-timeline-item">
+              <div class="av-timeline-item__marker">
+                <span class="av-timeline-item__year av-mono">{{ item.year }}</span>
+                <span class="av-timeline-item__dot"></span>
+              </div>
+              <h4 class="av-timeline-item__title">{{ item.title }}</h4>
+              <p class="av-timeline-item__desc">{{ item.desc }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="av-values" data-reveal>
+        <p class="av-eyebrow av-values__eyebrow">OUR PHILOSOPHY</p>
+        <div class="av-values-grid">
+          @for (value of values; track value.title) {
+            <div class="av-value-card">
+              <div class="av-value-card__index av-mono">{{ value.index }}</div>
+              <h4 class="av-value-card__title">{{ value.title }}</h4>
+              <p class="av-body">{{ value.desc }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 6 — CONTACT US (#contact)
+       ====================================================================== -->
+  <section class="av-contact av-section" id="contact">
+    <div class="av-container">
+      <div class="av-section-head" data-reveal>
+        <p class="av-eyebrow">05 // CONTACT US</p>
+        <h2 class="av-display">
+          BEGIN YOUR <span class="av-text-crimson">JOURNEY.</span>
+        </h2>
+        <p class="av-body av-discover__lead">
+          Share your vision with our concierge team. Every enquiry is handled
+          personally by our private sales division.
+        </p>
+      </div>
+
+      <div class="av-contact-layout">
+        <!-- Form -->
+        <form class="av-contact-form" data-reveal (submit)="submitContact($event)">
+          <div class="av-form-row">
+            <div class="av-form-field">
+              <label class="av-mono" for="contact-name">FULL NAME</label>
+              <input
+                #nameInput
+                id="contact-name"
+                type="text"
+                placeholder="Your name"
+                [value]="contactName()"
+                (input)="contactName.set(nameInput.value)"
+                required
+              />
+            </div>
+            <div class="av-form-field">
+              <label class="av-mono" for="contact-email">EMAIL</label>
+              <input
+                #emailInput
+                id="contact-email"
+                type="email"
+                placeholder="you@example.com"
+                [value]="contactEmail()"
+                (input)="contactEmail.set(emailInput.value)"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="av-form-row">
+            <div class="av-form-field">
+              <label class="av-mono" for="contact-phone">PHONE</label>
+              <input
+                #phoneInput
+                id="contact-phone"
+                type="tel"
+                placeholder="+49 ..."
+                [value]="contactPhone()"
+                (input)="contactPhone.set(phoneInput.value)"
+              />
+            </div>
+            <div class="av-form-field">
+              <label class="av-mono" for="contact-interest">INTEREST</label>
+              <select
+                #interestInput
+                id="contact-interest"
+                [value]="contactInterest()"
+                (change)="contactInterest.set(interestInput.value)"
+              >
+                @for (model of models; track model.code) {
+                  <option [value]="model.name">{{ model.name }}</option>
+                }
+                <option value="PRIVATE VIEWING">PRIVATE VIEWING</option>
+                <option value="BESPOKE COMMISSION">BESPOKE COMMISSION</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="av-form-field">
+            <label class="av-mono" for="contact-message">MESSAGE</label>
+            <textarea
+              #messageInput
+              id="contact-message"
+              rows="4"
+              placeholder="Tell us about your vision..."
+              [value]="contactMessage()"
+              (input)="contactMessage.set(messageInput.value)"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="av-btn av-btn--primary av-contact-submit">
+            {{ contactSubmitted() ? 'REQUEST RECEIVED ✓' : 'SEND REQUEST' }}
+          </button>
+        </form>
+
+        <!-- Contact Info -->
+        <div class="av-contact-info" data-reveal>
+          <div class="av-contact-info__card">
+            <span class="av-mono">HEADQUARTERS</span>
+            <strong>STUTTGART, GERMANY</strong>
+            <p>Porsche Strasse 1<br />70435 Stuttgart</p>
+          </div>
+
+          <div class="av-contact-info__card">
+            <span class="av-mono">CONCIERGE</span>
+            <strong>+49 711 123 456</strong>
+            <p>Mon–Sat // 09:00–20:00 CET</p>
+          </div>
+
+          <div class="av-contact-info__card">
+            <span class="av-mono">EMAIL</span>
+            <strong>concierge&#64;autoverse.com</strong>
+            <p>Private sales & configuration</p>
+          </div>
+
+          <div class="av-contact-info__card av-contact-info__card--social">
+            <span class="av-mono">FOLLOW THE LEGEND</span>
+            <div class="av-contact-social">
+              <a href="#" aria-label="Instagram">INSTAGRAM</a>
+              <a href="#" aria-label="YouTube">YOUTUBE</a>
+              <a href="#" aria-label="X">X / TWITTER</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <app-footer />
+</div>

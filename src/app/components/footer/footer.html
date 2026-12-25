@@ -1,0 +1,44 @@
+<footer class="av-footer">
+  <div class="av-footer__cta av-container">
+    <p class="av-eyebrow">FINAL ALLOCATION // AUTOVERSE 2026</p>
+
+    <h2 class="av-footer__title">
+      <span>ENGINEERED</span>
+      <span class="av-text-crimson">TO MOVE YOU.</span>
+    </h2>
+
+    <div class="av-footer__actions">
+      <button type="button" class="av-btn av-btn--primary" (click)="scrollTo('#customizer')">
+        Configure Your Hypercar
+      </button>
+      <button type="button" class="av-btn av-btn--ghost" (click)="scrollTo('#models')">
+        Explore Fleet
+      </button>
+    </div>
+  </div>
+
+  <div class="av-footer__bar">
+    <div class="av-footer__inner av-container">
+      <div class="av-footer__brand">
+        <span class="av-nav__mark" aria-hidden="true"></span>
+        <span class="av-nav__word">AUTO<span>VERSE</span></span>
+      </div>
+
+      <nav class="av-footer__links" aria-label="Footer">
+        <button type="button" (click)="scrollTo('#home')">Home</button>
+        <button type="button" (click)="scrollTo('#discover')">Discover</button>
+        <button type="button" (click)="scrollTo('#models')">Models</button>
+        <button type="button" (click)="scrollTo('#technology')">Technology</button>
+        <button type="button" (click)="scrollTo('#about')">About Us</button>
+        <button type="button" (click)="scrollTo('#contact')">Contact Us</button>
+      </nav>
+
+      <div class="av-footer__meta">
+        <span class="av-mono">© {{ year }} AUTOVERSE HYPERCAR DIVISION</span>
+        <button type="button" class="av-footer__top av-mono" (click)="scrollTop()">
+          BACK TO TOP ↑
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>

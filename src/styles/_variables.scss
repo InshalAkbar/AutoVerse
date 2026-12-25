@@ -1,0 +1,86 @@
+// ============================================================================
+// AUTOVERSE — CRIMSON VELOCITY DESIGN TOKENS
+// ============================================================================
+
+// Brand Colors (FINAL THEME — DO NOT CHANGE)
+$av-black: #090909;
+$av-graphite: #242424;
+$av-crimson: #B5122A;
+$av-silver: #D5D0CA;
+$av-grey: #777777;
+$av-white: #FFFFFF;
+
+// Derived / Functional Colors
+$av-black-deep: #050505;
+$av-black-soft: #101012;
+$av-graphite-light: #2E2E33;
+$av-crimson-bright: #E01634;
+$av-crimson-dark: #7A0A1B;
+$av-crimson-glow: rgba(181, 18, 42, 0.35);
+
+// Borders & Surfaces
+$av-border: rgba(213, 208, 202, 0.12);
+$av-border-strong: rgba(213, 208, 202, 0.28);
+$av-surface-glass: rgba(36, 36, 36, 0.55);
+$av-surface-dark: rgba(9, 9, 9, 0.82);
+
+// Text
+$av-text-primary: $av-silver;
+$av-text-bright: $av-white;
+$av-text-muted: $av-grey;
+
+// Typography
+$font-display: 'Syne', 'Space Grotesk', sans-serif;
+$font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+// Fluid Type Scale
+$fs-hero: clamp(3.2rem, 9.5vw, 10.5rem);
+$fs-display: clamp(2.4rem, 5.5vw, 5.5rem);
+$fs-h2: clamp(1.9rem, 3.8vw, 3.4rem);
+$fs-h3: clamp(1.3rem, 2vw, 1.9rem);
+$fs-body: clamp(0.95rem, 1.15vw, 1.125rem);
+$fs-small: 0.875rem;
+$fs-mono: 0.75rem;
+
+// Spacing
+$space-2xs: 0.25rem;
+$space-xs: 0.5rem;
+$space-sm: 1rem;
+$space-md: 1.5rem;
+$space-lg: 2.5rem;
+$space-xl: 4rem;
+$space-2xl: 7rem;
+$space-3xl: 10rem;
+
+// Layout
+$container-max: 1440px;
+$container-pad: clamp(1.25rem, 4vw, 4rem);
+$nav-height: 84px;
+
+// Radii
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 24px;
+$radius-pill: 999px;
+
+// Motion / Easing
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+$ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Z-Index
+$z-base: 1;
+$z-canvas: 2;
+$z-content: 5;
+$z-nav: 100;
+$z-cursor: 9998;
+$z-loader: 9999;
+
+// Breakpoints
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1600px;

@@ -1,0 +1,77 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+h1, h2, h3, h4, h5, h6,
+.av-display,
+.av-h2,
+.av-h3 {
+  font-family: $font-display;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: $av-text-bright;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.av-display {
+  font-size: $fs-display;
+  text-transform: uppercase;
+}
+
+.av-h2 {
+  font-size: $fs-h2;
+  text-transform: uppercase;
+}
+
+.av-h3 {
+  font-size: $fs-h3;
+}
+
+p,
+.av-body {
+  font-family: $font-body;
+  font-size: $fs-body;
+  font-weight: 400;
+  line-height: 1.65;
+  color: $av-text-primary;
+  margin: 0;
+}
+
+.av-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-family: $font-mono;
+  font-size: $fs-mono;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $av-crimson-bright;
+
+  &::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    display: inline-block;
+  }
+}
+
+.av-mono {
+  font-family: $font-mono;
+  font-size: $fs-mono;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.av-text-gradient {
+  background: linear-gradient(180deg, $av-white 0%, $av-silver 55%, $av-grey 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.av-text-crimson {
+  color: $av-crimson-bright;
+}

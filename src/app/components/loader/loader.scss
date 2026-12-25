@@ -1,0 +1,88 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.av-loader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-loader;
+  background: $av-black-deep;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: $space-lg $container-pad;
+  overflow: hidden;
+}
+
+.av-loader__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(213, 208, 202, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(213, 208, 202, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.av-loader__center {
+  position: relative;
+  z-index: 2;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.av-loader__brand {
+  display: flex;
+  overflow: hidden;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: $av-white;
+}
+
+.av-loader-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+
+  &:nth-child(4) {
+    color: $av-crimson-bright;
+  }
+}
+
+.av-loader__tag {
+  color: $av-crimson-bright;
+  letter-spacing: 0.24em;
+}
+
+.av-loader__bottom {
+  position: relative;
+  z-index: 2;
+  @include flex-between;
+  color: $av-grey;
+}
+
+.av-loader__counter {
+  font-size: 1.25rem;
+  color: $av-silver;
+}
+
+.av-loader__bar-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(213, 208, 202, 0.1);
+}
+
+.av-loader__bar {
+  height: 100%;
+  background: $av-crimson;
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 18px rgba(181, 18, 42, 0.8);
+}

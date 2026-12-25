@@ -1,0 +1,44 @@
+@use '../styles/variables' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: $av-black;
+  color: $av-text-primary;
+}
+
+.av-app-shell {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.av-main {
+  position: relative;
+  z-index: $z-content;
+}
+
+.av-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9997;
+  background: linear-gradient(90deg, $av-crimson, $av-crimson-bright);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  animation: av-scroll-progress-grow linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes av-scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
